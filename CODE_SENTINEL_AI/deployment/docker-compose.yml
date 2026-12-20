@@ -1,0 +1,17 @@
+# Run from the project root:  docker compose -f deployment/docker-compose.yml up --build
+services:
+  sentinel:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports: ["8000:8000"]
+    env_file: ../.env
+    environment:
+      DATABASE_URL: sqlite:////app/data/code_sentinel.db
+    volumes:
+      - sentinel_data:/app/data
+      - sentinel_backups:/app/backups
+    restart: unless-stopped
+volumes:
+  sentinel_data:
+  sentinel_backups:
