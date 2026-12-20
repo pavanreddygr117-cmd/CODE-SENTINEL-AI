@@ -1,0 +1,6 @@
+{
+  "name": "code-sentinel-ai-tools",
+  "private": true,
+  "description": "Installs ESLint locally for CODE SENTINEL AI JavaScript analysis.",
+  "devDependencies": { "eslint": "^9.0.0" }
+}
